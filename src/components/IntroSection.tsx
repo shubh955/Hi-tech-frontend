@@ -41,9 +41,9 @@ export const IntroSection: React.FC<IntroSectionProps> = ({
             </h2>
 
             <div className="mt-6 flex items-center gap-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              <span>Established 1989</span>
+              <span>ESTABLISHED 1989</span>
               <span>&bull;</span>
-              <span>Global OEM Tier-1 Partner</span>
+              <span>THREE STAR EXPORT HOUSE</span>
             </div>
           </div>
 
@@ -51,10 +51,10 @@ export const IntroSection: React.FC<IntroSectionProps> = ({
           <div className="lg:col-span-7 flex flex-col justify-between pt-2">
             <div className="border-l-2 border-[#159640] pl-6 lg:pl-8 py-1">
               <p className="text-lg sm:text-xl text-slate-700 leading-relaxed font-normal">
-                Hi-Tech Radiators has been building transformer radiators and tanks since 1989. From five plants near Mumbai we supply fin type radiators, corrugated, flat wall and pad mounted tanks, and in-house hot dip galvanising to transformer manufacturers and utilities in more than 55 countries.
+                Founded in 1989 by Shri Yatin Daftari, Hi-Tech Radiators has grown from a small unit near Mumbai into a maker of transformer radiators and tanks for customers in more than 55 countries. We make galvanised fin type radiators and pad mounted, corrugated and flat wall tanks, with hot dip galvanising done in our own plant.
               </p>
               <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-                Every order is built to the customer&rsquo;s drawing, tested in house and packed for export.
+                Every order is made to the customer's design, tested in house and packed for export.
               </p>
             </div>
 
@@ -73,7 +73,7 @@ export const IntroSection: React.FC<IntroSectionProps> = ({
 
               <div className="flex items-center gap-2 text-xs font-medium text-slate-600 bg-white px-3.5 py-2 rounded border border-slate-200 shadow-xs">
                 <CheckCircle2 className="w-4 h-4 text-[#159640]" />
-                <span>Certified ISO 9001:2015 &amp; ISO 14001</span>
+                <span>Certified ISO 9001, ISO 14001, ISO 45001 and ISO 3834-2</span>
               </div>
             </div>
           </div>
@@ -98,13 +98,13 @@ export const IntroSection: React.FC<IntroSectionProps> = ({
                 style={{ backgroundImage: 'linear-gradient(90deg, #083260 0%, #159640 100%)' }}
               />
               <p className="text-sm sm:text-base text-slate-600 max-w-2xl font-normal leading-relaxed">
-                Go straight to our radiators, tanks and galvanising, or send us your drawing for a quote.
+                 Go straight to our radiators, tanks and galvanising, or send us an enquiry.
               </p>
             </div>
             
             <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-mono text-slate-600 shadow-xs">
               <span className="w-2 h-2 rounded-full bg-[#159640] animate-pulse" />
-              <span>Select card to explore</span>
+              <span>Select a card to explore, or remove it.</span>
             </div>
           </div>
 

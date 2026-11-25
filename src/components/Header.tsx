@@ -88,12 +88,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry }) => {
         key={link.label}
         href={link.href}
         onClick={handleNavClick}
-        className="relative px-2.5 2xl:px-3.5 py-2 text-sm font-medium whitespace-nowrap text-[#083260] hover:text-[#083260] transition-colors duration-200 group"
+        className="relative px-2 xl:px-2.5 2xl:px-3.5 py-2 text-[13px] xl:text-sm font-medium whitespace-nowrap text-[#083260] hover:text-[#083260] transition-colors duration-200 group"
       >
         <span>{link.label}</span>
         {/* Sustainable Green underline that animates from left to right on hover */}
         <span
-          className={`absolute bottom-0 left-2.5 right-2.5 2xl:left-3.5 2xl:right-3.5 h-[2px] bg-[#159640] transition-all duration-300 origin-left ${
+          className={`absolute bottom-0 left-2 right-2 xl:left-2.5 xl:right-2.5 2xl:left-3.5 2xl:right-3.5 h-[2px] bg-[#159640] transition-all duration-300 origin-left ${
             isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
           }`}
         />
@@ -116,26 +116,26 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry }) => {
           className="absolute top-0 left-0 right-0 h-[2.5px]"
           style={{ backgroundImage: 'linear-gradient(90deg, #083260 0%, #159640 100%)' }}
         />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
+          <div className="flex items-center justify-between gap-4 xl:gap-6">
             {/* Left: Partner Logos (HTR then HTT) */}
             <div className="flex items-center gap-3 shrink-0">
               <img
                 src={htrLogo}
                 alt="HTR Logo"
-                className={`object-contain transition-all duration-300 ${isScrolled ? 'h-9' : 'h-11'}`}
+                className={`object-contain transition-all duration-300 ${isScrolled ? 'h-9 lg:h-8 xl:h-9' : 'h-11 lg:h-8 xl:h-11'}`}
               />
               {/* Divider */}
               <div className="w-px h-8 bg-[#083260]/20 rounded-full" />
               <img
                 src={httLogo}
                 alt="HTT Logo"
-                className={`object-contain transition-all duration-300 ${isScrolled ? 'h-9' : 'h-11'}`}
+                className={`object-contain transition-all duration-300 ${isScrolled ? 'h-9 lg:h-8 xl:h-9' : 'h-11 lg:h-8 xl:h-11'}`}
               />
             </div>
 
             {/* Desktop Center/Right Navigation */}
-            <nav className="hidden xl:flex items-center" aria-label="Main Navigation">
+            <nav className="hidden lg:flex items-center" aria-label="Main Navigation">
               {primaryBefore.map(renderDesktopLink)}
 
               {/* "Corporate" dropdown — opens on hover or click */}
@@ -151,14 +151,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry }) => {
                   onClick={() => setMoreOpen((prev) => !prev)}
                   aria-haspopup="true"
                   aria-expanded={moreOpen}
-                  className="relative inline-flex items-center gap-1 px-2.5 2xl:px-3.5 py-2 text-sm font-medium whitespace-nowrap text-[#083260] transition-colors duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#159640] rounded"
+                  className="relative inline-flex items-center gap-1 px-2 xl:px-2.5 2xl:px-3.5 py-2 text-[13px] xl:text-sm font-medium whitespace-nowrap text-[#083260] transition-colors duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#159640] rounded"
                 >
                   <span>Corporate</span>
                   <ChevronDown
                     className={`w-4 h-4 transition-transform duration-300 ${moreOpen ? 'rotate-180' : ''}`}
                   />
                   <span
-                    className={`absolute bottom-0 left-2.5 right-2.5 2xl:left-3.5 2xl:right-3.5 h-[2px] bg-[#159640] transition-all duration-300 origin-left ${
+                    className={`absolute bottom-0 left-2 right-2 xl:left-2.5 xl:right-2.5 2xl:left-3.5 2xl:right-3.5 h-[2px] bg-[#159640] transition-all duration-300 origin-left ${
                       moreOpen ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
                     }`}
                   />
@@ -199,7 +199,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry }) => {
                 type="button"
                 id="header-enquire-cta"
                 onClick={() => onOpenEnquiry()}
-                className="btn-gradient hidden sm:inline-flex items-center gap-2 whitespace-nowrap px-5 py-2.5 rounded-lg text-sm font-semibold text-white shadow-sm hover:-translate-y-0.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#159640] focus-visible:ring-offset-2"
+                className="btn-gradient hidden sm:inline-flex items-center gap-2 whitespace-nowrap px-4 xl:px-5 py-2.5 rounded-lg text-sm font-semibold text-white shadow-sm hover:-translate-y-0.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#159640] focus-visible:ring-offset-2"
               >
                 <span>Talk to Us</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -210,7 +210,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry }) => {
                 type="button"
                 id="mobile-menu-toggle"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="xl:hidden p-2 rounded text-[#083260] hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#159640]"
+                className="lg:hidden p-2 rounded text-[#083260] hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#159640]"
                 aria-label={mobileMenuOpen ? 'Close Navigation' : 'Open Navigation'}
                 aria-expanded={mobileMenuOpen}
               >
@@ -225,7 +225,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry }) => {
       {mobileMenuOpen && (
         <div 
           id="mobile-nav-backdrop"
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs xl:hidden animate-fade-in"
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs lg:hidden animate-fade-in"
           onClick={() => setMobileMenuOpen(false)}
         >
           <div 

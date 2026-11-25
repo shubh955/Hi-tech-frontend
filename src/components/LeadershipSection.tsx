@@ -39,16 +39,16 @@ export const LeadershipSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Large Professional Leadership Portrait */}
           <div 
-            className="lg:col-span-5 relative group"
+            className="lg:col-span-5 relative group min-[600px]:max-lg:w-fit min-[600px]:max-lg:max-w-full"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
             {/* Image Frame with overflow hidden & subtle hover scale */}
-            <div className="relative rounded overflow-hidden shadow-2xl aspect-[4/5] bg-[#051c38] border border-white/15">
+            <div className="relative rounded overflow-hidden shadow-2xl aspect-[4/5] bg-[#051c38] border border-white/15 min-[600px]:max-lg:w-fit min-[600px]:max-lg:max-w-full min-[600px]:max-lg:aspect-auto">
               <img
                 src="https://www.hitechradiators.com/wp-content/uploads/2025/03/Kartik_Sir_Image.jpg"
                 alt="Mr. Kartik Yatin Daftari - MD & CEO"
-                className={`w-full h-full object-cover object-top transition-transform duration-700 ease-out ${
+                className={`w-full h-full min-[600px]:max-lg:w-[650px] min-[600px]:max-lg:h-[650px] min-[600px]:max-lg:max-w-full object-cover object-top transition-transform duration-700 ease-out ${
                   isHovered ? 'scale-105 filter brightness-105' : 'scale-100 filter brightness-95'
                 }`}
                 loading="lazy"
@@ -121,7 +121,7 @@ export const LeadershipSection: React.FC = () => {
             {/* CTA — team lives on the About Us page (not built yet), so this is a placeholder link */}
             <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center gap-5">
               <a
-                href="#"
+                href="/about/"
                 id="leadership-meet-btn"
                 onClick={(e) => e.preventDefault()}
                 className="btn-gradient inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-white text-sm font-semibold tracking-wide shadow-md hover:-translate-y-0.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-white border border-white/20"

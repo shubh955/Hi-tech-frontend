@@ -1,4 +1,5 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React from 'react';
+// import { useRef, useState, useEffect } from 'react'; // used by the commented-out addresses slider
 import { CORPORATE_INFO } from '../data/content';
 import {
   Building2,
@@ -10,7 +11,7 @@ import {
   MapPin,
   Navigation,
   ArrowRight,
-  ArrowLeft,
+  // ArrowLeft, // used by the commented-out addresses slider
   ArrowUpRight
 } from 'lucide-react';
 
@@ -116,35 +117,36 @@ const mapsUrl = (address: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
 export const CompanyInformation: React.FC<CompanyInformationProps> = ({ onOpenEnquiry }) => {
-  const sliderRef = useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState<boolean>(false);
-  const [canScrollRight, setCanScrollRight] = useState<boolean>(true);
-
-  const checkScrollButtons = () => {
-    if (!sliderRef.current) return;
-    const { scrollLeft, scrollWidth, clientWidth } = sliderRef.current;
-    setCanScrollLeft(scrollLeft > 10);
-    setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 15);
-  };
-
-  useEffect(() => {
-    checkScrollButtons();
-    const handleResize = () => checkScrollButtons();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const scroll = (direction: 'left' | 'right') => {
-    if (!sliderRef.current) return;
-    const scrollDistance = 420; // card width + gap
-    sliderRef.current.scrollBy({
-      left: direction === 'left' ? -scrollDistance : scrollDistance,
-      behavior: 'smooth'
-    });
-  };
+  // Addresses slider — replaced by a 4-column grid; kept commented for reference
+  // const sliderRef = useRef<HTMLDivElement>(null);
+  // const [canScrollLeft, setCanScrollLeft] = useState<boolean>(false);
+  // const [canScrollRight, setCanScrollRight] = useState<boolean>(true);
+  //
+  // const checkScrollButtons = () => {
+  //   if (!sliderRef.current) return;
+  //   const { scrollLeft, scrollWidth, clientWidth } = sliderRef.current;
+  //   setCanScrollLeft(scrollLeft > 10);
+  //   setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 15);
+  // };
+  //
+  // useEffect(() => {
+  //   checkScrollButtons();
+  //   const handleResize = () => checkScrollButtons();
+  //   window.addEventListener('resize', handleResize);
+  //   return () => window.removeEventListener('resize', handleResize);
+  // }, []);
+  //
+  // const scroll = (direction: 'left' | 'right') => {
+  //   if (!sliderRef.current) return;
+  //   const scrollDistance = 420; // card width + gap
+  //   sliderRef.current.scrollBy({
+  //     left: direction === 'left' ? -scrollDistance : scrollDistance,
+  //     behavior: 'smooth'
+  //   });
+  // };
 
   return (
-    <section id="contact" className="py-6 sm:py-8 lg:py-10 bg-white border-t border-slate-200 relative overflow-hidden">
+    <section id="contact" className="py-20 sm:py-20 lg:py-20 bg-white border-t border-slate-200 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Top Header Banner with Architectural Glass Building Accent */}
@@ -166,12 +168,12 @@ export const CompanyInformation: React.FC<CompanyInformationProps> = ({ onOpenEn
             <div className="flex items-center gap-2 mb-3">
               <span className="w-2.5 h-2.5 bg-[#159640] rounded-xs" />
               <span className="text-xs font-bold uppercase tracking-widest text-[#159640]">
-                CORPORATE HEADQUARTERS &bull; APPROVED LOCATIONS
+                OUR OFFICES AND PLANTS
               </span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#083260] tracking-tight leading-[1.15]">
-              Company Information &amp; Facilities
+              Company Information
             </h2>
 
             {/* Signature Gradient Accent Bar */}
@@ -191,7 +193,7 @@ export const CompanyInformation: React.FC<CompanyInformationProps> = ({ onOpenEn
               style={{ backgroundImage: 'linear-gradient(90deg, #083260 0%, #064E3B 55%, #047857 100%)' }}
             >
               <Navigation className="w-3.5 h-3.5 rotate-45" />
-              <span>SUBMIT ENGINEERING ENQUIRY</span>
+              <span>Send an Enquiry</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1" />
             </button>
           </div>
@@ -230,7 +232,7 @@ export const CompanyInformation: React.FC<CompanyInformationProps> = ({ onOpenEn
           </div>
         </div>
 
-        {/* Subheader Bar with Navigation Arrows */}
+        {/* Subheader Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-5">
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-full bg-[#159640] text-white flex items-center justify-center shadow-xs shrink-0">
@@ -238,15 +240,16 @@ export const CompanyInformation: React.FC<CompanyInformationProps> = ({ onOpenEn
             </div>
             <div>
               <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#083260]">
-                OUR ADDRESSES (01 &ndash; 04)
+                OUR ADDRESSES
               </h3>
               <p className="text-[11px] text-slate-500 font-medium">
-                Maharashtra, India &bull; Swipe or use the arrows to see all locations
+                Maharashtra, India &bull; {LOCATIONS.length} locations
               </p>
             </div>
           </div>
 
-          {/* Slider Navigation Arrows */}
+          {/* Slider Navigation Arrows — disabled, addresses now shown in a grid */}
+          {/*
           <div className="flex items-center gap-2 self-end sm:self-auto">
             <button
               type="button"
@@ -277,9 +280,64 @@ export const CompanyInformation: React.FC<CompanyInformationProps> = ({ onOpenEn
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
+          */}
         </div>
 
-        {/* Locations Slider Track (Right-side overflow, Left aligned with container) */}
+        {/* Locations Grid — 4 per row on desktop; extends past the container edges for wider cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5 pt-1 pb-5 lg:-mx-4 min-[1440px]:-mx-20">
+          {LOCATIONS.map((loc) => (
+            <div
+              key={loc.id}
+              id={`location-card-${loc.id}`}
+              className="group relative rounded-2xl bg-white border border-slate-200/90 p-4 xl:p-5 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col"
+            >
+              {/* Inner Image Container with Inset Margin & Rounded Corners */}
+              <div className="relative w-full h-38 sm:h-42 rounded-xl overflow-hidden mb-4 bg-slate-100 shrink-0">
+                <img
+                  src={loc.image}
+                  alt={loc.imageAlt}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+
+                {/* Location Number Badge */}
+                <div className="absolute top-2.5 left-2.5 z-10">
+                  <span className="px-2.5 py-1 rounded-md bg-[#083260] text-white text-[11px] sm:text-xs font-mono font-bold tracking-wide shadow-sm">
+                    LOCATION {loc.number}
+                  </span>
+                </div>
+              </div>
+
+              {/* Location Label */}
+              <h4 className="text-base xl:text-[17px] font-extrabold text-[#083260] leading-snug group-hover:text-[#159640] transition-colors">
+                {loc.label}
+              </h4>
+
+              {/* Physical Address with Map Pin */}
+              <div className="flex items-start gap-2.5 text-xs xl:text-[13px] text-slate-600 leading-relaxed mt-3 mb-4">
+                <MapPin className="w-4 h-4 text-slate-400 mt-0.5 shrink-0 group-hover:text-[#159640] transition-colors" />
+                <p>{loc.address}</p>
+              </div>
+
+              {/* Directions link pinned to the bottom so cards align */}
+              <div className="mt-auto pt-3.5 border-t border-slate-100">
+                <a
+                  href={mapsUrl(loc.address)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#083260] hover:text-[#159640] transition-colors"
+                >
+                  <span>Get directions</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Locations Slider Track — replaced by the grid above, kept for reference */}
+        {/*
         <div className="relative -mr-4 sm:-mr-6 lg:-mr-8">
           <div
             ref={sliderRef}
@@ -296,7 +354,7 @@ export const CompanyInformation: React.FC<CompanyInformationProps> = ({ onOpenEn
                 id={`location-card-${loc.id}`}
                 className="w-[310px] sm:w-[370px] lg:w-[400px] shrink-0 snap-start group relative rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col"
               >
-                {/* Inner Image Container with Inset Margin & Rounded Corners */}
+                // Inner Image Container with Inset Margin & Rounded Corners
                 <div className="relative w-full h-38 sm:h-42 rounded-xl overflow-hidden mb-4 bg-slate-100 shrink-0">
                   <img
                     src={loc.image}
@@ -306,7 +364,7 @@ export const CompanyInformation: React.FC<CompanyInformationProps> = ({ onOpenEn
                     referrerPolicy="no-referrer"
                   />
 
-                  {/* Location Number Badge */}
+                  // Location Number Badge
                   <div className="absolute top-2.5 left-2.5 z-10">
                     <span className="px-2.5 py-1 rounded-md bg-[#083260] text-white text-[11px] sm:text-xs font-mono font-bold tracking-wide shadow-sm">
                       LOCATION {loc.number}
@@ -314,18 +372,18 @@ export const CompanyInformation: React.FC<CompanyInformationProps> = ({ onOpenEn
                   </div>
                 </div>
 
-                {/* Location Label */}
+                // Location Label
                 <h4 className="text-base sm:text-[17px] font-extrabold text-[#083260] leading-snug group-hover:text-[#159640] transition-colors">
                   {loc.label}
                 </h4>
 
-                {/* Physical Address with Map Pin */}
+                // Physical Address with Map Pin
                 <div className="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed mt-3 mb-4">
                   <MapPin className="w-4 h-4 text-slate-400 mt-0.5 shrink-0 group-hover:text-[#159640] transition-colors" />
                   <p>{loc.address}</p>
                 </div>
 
-                {/* Directions link pinned to the bottom so cards align */}
+                // Directions link pinned to the bottom so cards align
                 <div className="mt-auto pt-3.5 border-t border-slate-100">
                   <a
                     href={mapsUrl(loc.address)}
@@ -341,6 +399,7 @@ export const CompanyInformation: React.FC<CompanyInformationProps> = ({ onOpenEn
             ))}
           </div>
         </div>
+        */}
 
       </div>
     </section>

@@ -106,7 +106,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           className="text-[9px] tracking-wide mt-1 pl-0.5"
           style={{ color: subtextColor }}
         >
-          A Hitech Radiators Pvt Ltd Company &bull; Est. 1989
+          Established 1989
         </span>
       )}
     </div>

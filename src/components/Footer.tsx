@@ -1,7 +1,8 @@
 import React from 'react';
-import { BrandLogo } from './BrandLogo';
 import { CORPORATE_INFO, NAV_LINKS, SOCIAL_LINKS, US_COMPANY } from '../data/content';
 import { Mail, Phone, MapPin, ArrowUpRight, ChevronRight } from 'lucide-react';
+import footerLogoR from '../assets/images/footer-logo-r.png';
+import footerLogoT from '../assets/images/footer-logo-t.png';
 
 // LinkedIn brand mark (inline so it doesn't depend on deprecated icon-set brand glyphs)
 const LinkedInIcon: React.FC<{ className?: string }> = ({ className }) => (
@@ -39,7 +40,24 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-white/15">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-3">
-            <BrandLogo variant="dark" size="md" showCompanySubline={true} />
+            {/* Footer Logos (R then T, same order as the header) */}
+            <div className="flex flex-wrap items-center gap-3">
+              <img
+                src={footerLogoR}
+                alt="HTR Logo"
+                className="h-11 lg:h-7 xl:h-9 object-contain"
+              />
+              {/* Divider */}
+              <div className="w-px h-8 lg:h-6 xl:h-8 bg-white/25 rounded-full" />
+              <img
+                src={footerLogoT}
+                alt="HTT Logo"
+                className="h-11 lg:h-7 xl:h-9 object-contain"
+              />
+            </div>
+            <span className="block text-[9px] tracking-wide mt-1 pl-0.5 text-[#A0AEC0]">
+              Established 1989
+            </span>
           </div>
 
           {/* Column 1: Quick Links (two sub-columns) */}

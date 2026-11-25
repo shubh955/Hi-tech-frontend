@@ -90,7 +90,7 @@ export const StandardsAndSustainability: React.FC<StandardsAndSustainabilityProp
 
             {/* Main Section Heading */}
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#083260] tracking-tight uppercase leading-tight mb-4">
-              OUR EFFORTS
+              Our Sustainability Efforts
             </h2>
 
             {/* Signature Brand Gradient Accent Bar */}
@@ -101,7 +101,7 @@ export const StandardsAndSustainability: React.FC<StandardsAndSustainabilityProp
 
             {/* Paragraph Description */}
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              At Hi-Tech Radiators, our commitment to technological excellence goes hand-in-hand with environmental consciousness. From renewable energy adoption and circular metallurgy to zero-discharge waste reduction, our initiatives create sustainable value across the global power grid.
+              We work to cut energy use and waste in our plants. Here is what we are doing.
             </p>
           </div>
 
@@ -199,10 +199,10 @@ export const StandardsAndSustainability: React.FC<StandardsAndSustainabilityProp
           </div>
 
           {/* View More Button with Direct Page Redirect Link */}
-          <div className="flex items-center justify-center mb-16">
+          <div className="flex items-center justify-center">
             <a
               id="view-more-sustainability-btn"
-              href="#"
+              href="/csr/"
               className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-white hover:bg-[#083260] text-[#083260] hover:text-white border-2 border-[#083260] shadow-sm hover:shadow-xl transition-all duration-300 font-bold text-xs uppercase tracking-wider cursor-pointer active:scale-95"
             >
               <span>VIEW MORE INITIATIVES</span>
@@ -213,7 +213,7 @@ export const StandardsAndSustainability: React.FC<StandardsAndSustainabilityProp
           </div>
 
           {/* Environmental Action Callout with Signature Gradient */}
-          <div 
+          {/* <div 
             className="p-8 sm:p-10 rounded-2xl text-white relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-emerald-600/30"
             style={{ backgroundImage: 'linear-gradient(90deg, #083260 0%, #159640 100%)' }}
           >
@@ -238,11 +238,11 @@ export const StandardsAndSustainability: React.FC<StandardsAndSustainabilityProp
                 onClick={() => onOpenEnquiry('Sustainability & ESG Dossier')}
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#083260] hover:bg-slate-50 text-xs font-bold uppercase tracking-wider transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
               >
-                <span>Request ESG Dossier</span>
+                <span>Send an Enquiry</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#159640]" />
               </button>
             </div>
-          </div>
+          </div> */}
         </div>
       </section>
     </div>

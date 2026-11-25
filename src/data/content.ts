@@ -32,7 +32,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-02',
     slideNumber: '02',
-    headline: 'Made in India Since 1989',
+    headline: 'Manufacturing Since 1989',
     supportingText: 'Supplying transformer manufacturers in more than 55 countries.',
     category: 'Since 1989',
     ctaText: 'About Hi-Tech',
@@ -55,7 +55,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     id: 'slide-04',
     slideNumber: '04',
     headline: 'Built To Order, Every Time',
-    supportingText: "Nothing is made for stock. Every radiator and tank is built to the customer's drawing.",
+    supportingText: "Nothing is made for stock. Every radiator and tank is made to order for each customer.",
     category: 'Built to Order',
     ctaText: 'Send an enquiry',
     targetSection: 'enquiry',
@@ -99,7 +99,7 @@ export const QUICK_LINKS: QuickLink[] = [
   {
     number: '01',
     title: 'Radiators',
-    description: 'Fin type radiators for power and distribution transformers, built to the customer\'s drawing.',
+    description: 'Transformer radiators in mild steel (MS), SS 304 and SS 316. Finish: galvanised, painted, or both. Profile: goose / swan type, graded type, fin cut.',
     targetId: 'product-card-radiators',
     tag: 'Product',
     colorHex: '#DAA520', // Goldenrod
@@ -109,7 +109,7 @@ export const QUICK_LINKS: QuickLink[] = [
   {
     number: '02',
     title: 'Tanks',
-    description: 'Corrugated, flat wall and pad mounted tanks, tested in house and packed for export.',
+    description: 'Pad mounted, corrugated, and flat wall tanks for mid power and power transformers.',
     targetId: 'product-card-tanks',
     tag: 'Product',
     colorHex: '#54B273', // Medium Sea Green
@@ -129,7 +129,7 @@ export const QUICK_LINKS: QuickLink[] = [
   {
     number: '04',
     title: 'Send an enquiry',
-    description: 'Share your drawing and specifications, and our team will get back to you with a quote.',
+    description: 'Send us your enquiry and our team will get back to you.',
     targetId: 'enquiry',
     tag: 'Contact',
     colorHex: '#C2B280', // Sage
@@ -185,7 +185,7 @@ export const CAPABILITY_FACTS: { title: string; detail: string }[] = [
   },
   {
     title: 'ISO Certified',
-    detail: 'ISO 9001, ISO 14001, ISO 45001 and ISO 3834-2'
+    detail: 'Certified ISO 9001, ISO 14001, ISO 45001 and ISO 3834-2'
   },
   {
     title: 'Three Star Export House',
@@ -443,7 +443,7 @@ export const SOCIAL_LINKS = {
 export const US_COMPANY = {
   name: 'High Tech Power Products',
   leadLine: 'High Tech Power Products, our company in the United States, serves the North American market.',
-  url: '#'
+  url: 'https://www.linkedin.com/company/hi-tech-radiators-pvt-ltd/'
 };
 
 export const CORPORATE_INFO = {

@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
-import { X, Send, CheckCircle2, ShieldCheck, Mail, Building, User } from 'lucide-react';
+import { X, Send, CheckCircle2, ShieldCheck, Mail, Building, User, Paperclip } from 'lucide-react';
 import { CORPORATE_INFO } from '../data/content';
+
+const DRAWING_ACCEPT = '.pdf,.dwg,.dxf,.step,.stp,.igs,.iges,.png,.jpg,.jpeg';
+const MAX_DRAWING_MB = 10;
+
+const ENQUIRY_TYPES = ['Buyer / Customer', 'Supplier / Vendor', 'Job Opportunity'];
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -19,14 +24,29 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
     company: '',
     phone: '',
     country: '',
-    solution: prefillTopic || 'Transformer Radiators',
+    // Callers still pass product names as topics; fall back to the first type when it isn't one of ours
+    solution: ENQUIRY_TYPES.includes(prefillTopic) ? prefillTopic : ENQUIRY_TYPES[0],
     specNotes: '',
   });
 
+  const [drawing, setDrawing] = useState<File | null>(null);
+  const [drawingError, setDrawingError] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (!isOpen) return null;
+
+  const handleDrawingChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null;
+    if (file && file.size > MAX_DRAWING_MB * 1024 * 1024) {
+      setDrawing(null);
+      setDrawingError(`File is larger than ${MAX_DRAWING_MB} MB.`);
+      e.target.value = '';
+      return;
+    }
+    setDrawingError('');
+    setDrawing(file);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,6 +59,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
 
   const handleReset = () => {
     setIsSubmitted(false);
+    setDrawing(null);
+    setDrawingError('');
     onClose();
   };
 
@@ -49,7 +71,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-lg shadow-2xl max-w-xl w-full overflow-hidden border border-slate-200"
+        className="bg-white rounded-lg shadow-2xl max-w-xl w-full max-h-[calc(100vh-2rem)] overflow-y-auto border border-slate-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -92,11 +114,12 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                 Enquiry Successfully Logged
               </h4>
               <p className="text-sm text-slate-600 max-w-md mx-auto mb-6">
-                Thank you, <strong>{formData.name || 'Engineer'}</strong>. Your technical request for{' '}
+                Thank you, <strong>{formData.name || 'Engineer'}</strong>. Your enquiry as{' '}
                 <strong>{formData.solution}</strong> has been transmitted to our commercial engineering department. A technical coordinator will reach out within 24 business hours.
               </p>
               <div className="p-3 bg-slate-50 border border-slate-200 rounded text-xs text-slate-600 font-mono mb-6 max-w-sm mx-auto">
                 Reference ID: HT-{Math.floor(100000 + Math.random() * 900000)} &bull; {CORPORATE_INFO.email}
+                {drawing && <div className="mt-1 truncate">Drawing attached: {drawing.name}</div>}
               </div>
               <button
                 type="button"
@@ -171,10 +194,9 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                     onChange={(e) => setFormData({ ...formData, solution: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded border border-slate-300 text-xs text-slate-800 focus:outline-none focus:border-[#159640] focus:ring-1 focus:ring-[#159640] bg-white"
                   >
-                    <option value="Transformer Radiators">Transformer Radiators (DIN 42559 / Custom)</option>
-                    <option value="Transformer Tanks">Engineered Transformer Tanks &amp; Enclosures</option>
-                    <option value="Galvanising Solutions">Hot-Dip Galvanising &amp; Corrosion Protection</option>
-                    <option value="Turnkey Custom Engineering">Turnkey OEM Substation Cooling Package</option>
+                    {ENQUIRY_TYPES.map((type) => (
+                      <option key={type} value={type}>{type}</option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -190,6 +212,32 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                   onChange={(e) => setFormData({ ...formData, specNotes: e.target.value })}
                   className="w-full px-3.5 py-2.5 rounded border border-slate-300 text-xs text-slate-800 focus:outline-none focus:border-[#159640] focus:ring-1 focus:ring-[#159640]"
                 />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="enquiry-drawing"
+                  className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1"
+                >
+                  Upload Drawing (Optional)
+                </label>
+                <div className="flex items-center gap-3 px-3.5 py-2.5 rounded border border-dashed border-slate-300 focus-within:border-[#159640] focus-within:ring-1 focus-within:ring-[#159640]">
+                  <Paperclip className="w-4 h-4 text-slate-400 shrink-0" />
+                  <input
+                    id="enquiry-drawing"
+                    type="file"
+                    accept={DRAWING_ACCEPT}
+                    onChange={handleDrawingChange}
+                    className="w-full min-w-0 text-xs text-slate-600 file:mr-3 file:px-3 file:py-1.5 file:rounded file:border-0 file:bg-[#083260] file:text-white file:text-[11px] file:font-semibold file:cursor-pointer hover:file:bg-[#159640] focus:outline-none"
+                  />
+                </div>
+                {drawingError ? (
+                  <p className="mt-1 text-[11px] text-red-600">{drawingError}</p>
+                ) : (
+                  <p className="mt-1 text-[11px] text-slate-500">
+                    PDF, DWG, DXF, STEP, IGES, PNG or JPG &bull; max {MAX_DRAWING_MB} MB
+                  </p>
+                )}
               </div>
 
               <div className="pt-2 flex items-center justify-between border-t border-slate-100">

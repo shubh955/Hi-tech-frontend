@@ -96,15 +96,15 @@ export const CapabilityStrip: React.FC = () => {
               style={{ backgroundImage: 'linear-gradient(90deg, #083260 0%, #159640 100%)' }}
             />
             <p className="mt-2 text-sm text-slate-300 leading-relaxed font-normal">
-              Five plants near Mumbai building radiators, tanks and hot dip galvanising for transformer manufacturers around the world.
+              Building radiators, tanks and hot dip galvanising for transformer makers around the world.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-300">
-            <span className="flex items-center gap-2 px-3 py-1.5 rounded bg-white/5 border border-white/10">
+            {/* <span className="flex items-center gap-2 px-3 py-1.5 rounded bg-white/5 border border-white/10">
               <Factory className="w-4 h-4 text-[#54B273]" />
               <span>5 Plants</span>
-            </span>
+            </span> */}
             <span className="flex items-center gap-2 px-3 py-1.5 rounded bg-white/5 border border-white/10">
               <Globe2 className="w-4 h-4 text-[#DAA520]" />
               <span>55+ Export Nations</span>

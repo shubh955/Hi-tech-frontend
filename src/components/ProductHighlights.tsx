@@ -37,7 +37,7 @@ export const ProductHighlights: React.FC<ProductHighlightsProps> = ({ onOpenEnqu
           />
 
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-            From transformer radiators and engineered tanks to hot-dip galvanising, Hi-Tech delivers precision-manufactured components built for demanding power transmission and distribution infrastructure.
+            Since 1989 we have built radiators and tanks for transformer makers around the world. Our own hot dip galvanising plant, internal cleaning and coating line for radiators, and new product development team help us control quality at every step.
           </p>
         </div>
 
@@ -86,7 +86,7 @@ export const ProductHighlights: React.FC<ProductHighlightsProps> = ({ onOpenEnqu
                 />
 
                 {/* Engineering corner marks with secondary color */}
-                <div className="absolute top-6 left-6 flex items-center gap-2 pointer-events-none z-10">
+                {/* <div className="absolute top-6 left-6 flex items-center gap-2 pointer-events-none z-10">
                   <span
                     className="w-2.5 h-2.5 rounded-xs"
                     style={{ backgroundColor: item.colorHex }}
@@ -94,7 +94,7 @@ export const ProductHighlights: React.FC<ProductHighlightsProps> = ({ onOpenEnqu
                   <span className="font-mono text-xs uppercase tracking-widest text-white/90 drop-shadow-sm font-semibold">
                     HT-{item.id.toUpperCase()}
                   </span>
-                </div>
+                </div> */}
 
                 {/* Top Right Architectural Number Watermark */}
                 <div className="absolute top-5 right-6 pointer-events-none z-10">

@@ -75,10 +75,8 @@ export const ClientMarquee: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 mt-8 flex items-center justify-center gap-6 text-xs text-slate-500 font-mono">
         <span className="flex items-center gap-1.5">
           <Handshake className="w-3.5 h-3.5 text-[#159640]" />
-          Confidential OEM Long-Term Supply Agreements Active
+          Supplying transformer makers and power utilities in more than 55 countries.
         </span>
-        <span className="hidden sm:inline">&bull;</span>
-        <span className="hidden sm:inline">Approved Vendor Lists Across 4 Continents</span>
       </div>
 
       <style>{`
