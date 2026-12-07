@@ -5,6 +5,15 @@ import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { EnquiryModal } from '../components/EnquiryModal';
 import tankAssemblyModel from '../assets/3d-images/Tank Assembly.glb?url';
+import flatwall1 from '../assets/Flatwall-1.png';
+import flatwall2 from '../assets/Flatwall-2.png';
+import flatwall3 from '../assets/Flatwall-3.png';
+
+const FLATWALL_OPTIONS = [
+  { src: flatwall1, label: 'Option 1', file: 'Flatwall-1' },
+  { src: flatwall2, label: 'Option 2', file: 'Flatwall-2' },
+  { src: flatwall3, label: 'Option 3', file: 'Flatwall-3' },
+];
 
 // Let TypeScript/JSX accept the <model-viewer> web component
 declare module 'react' {
@@ -187,6 +196,45 @@ export default function TestPage() {
 
             <div className="lg:col-span-8">
               <ModelShowcase />
+            </div>
+          </div>
+        </section>
+
+        {/* Rendered image options for client review */}
+        <section className="pb-16 lg:pb-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl mb-10">
+              <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-[#159640] mb-4">
+                Rendered Images
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#083260] leading-tight mb-3">
+                Flatwall Tank Renders
+              </h2>
+              <p className="text-base text-black/70 leading-relaxed">
+                Compare the three rendered views below with the 3D model above.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {FLATWALL_OPTIONS.map((item) => (
+                <figure
+                  key={item.file}
+                  className="group overflow-hidden rounded-2xl border border-[#083260]/10 bg-gradient-to-b from-[#f4f7fb] to-[#e3eaf3] shadow-md hover:shadow-xl transition-shadow"
+                >
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <img
+                      src={item.src}
+                      alt={`Flatwall tank render, ${item.label}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover p-4 transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <figcaption className="flex items-center justify-between px-5 py-4 bg-white border-t border-[#083260]/10">
+                    <span className="font-semibold text-[#083260]">{item.label}</span>
+                    <span className="text-xs text-black/50">{item.file}</span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </section>
