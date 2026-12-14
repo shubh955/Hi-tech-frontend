@@ -188,7 +188,7 @@ export default function TestPage() {
                 3D Product View
               </span>
               <h1 className="text-3xl sm:text-4xl font-bold text-[#083260] leading-tight mb-5">
-                CRG Pad Mounted Tank
+                Flat Wall Tank
               </h1>
               <p className="text-base text-black/70 leading-relaxed mb-6">
                 Explore the corrugated pad mounted tank in full 3D. The model rotates automatically. Drag to turn it,
