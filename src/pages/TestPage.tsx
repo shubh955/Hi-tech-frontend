@@ -4,15 +4,15 @@ import { Maximize2, Minimize2, Pause, Play, RotateCcw, Hand } from 'lucide-react
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { EnquiryModal } from '../components/EnquiryModal';
-import tankAssemblyModel from '../assets/3d-images/Tank Assembly.glb?url';
-import flatwall1 from '../assets/Flatwall-1.png';
-import flatwall2 from '../assets/Flatwall-2.png';
-import flatwall3 from '../assets/Flatwall-3.png';
+import padMountedTankModel from '../assets/3d-images/2. CRG Pad Mounted Tank.glb?url';
+import flatWallTank from '../assets/images/1. Flat Wall Tank.webp';
+import padMountedTank from '../assets/images/2. Pad Mounted Tank.webp';
+import corrugatedTank from '../assets/images/3. Corrugated Tank.webp';
 
 const FLATWALL_OPTIONS = [
-  { src: flatwall1, label: 'Option 1', file: 'Flatwall-1' },
-  { src: flatwall2, label: 'Option 2', file: 'Flatwall-2' },
-  { src: flatwall3, label: 'Option 3', file: 'Flatwall-3' },
+  { src: flatWallTank, label: 'Flat Wall Tank', file: '1. Flat Wall Tank' },
+  { src: padMountedTank, label: 'Pad Mounted Tank', file: '2. Pad Mounted Tank' },
+  { src: corrugatedTank, label: 'Corrugated Tank', file: '3. Corrugated Tank' },
 ];
 
 // Let TypeScript/JSX accept the <model-viewer> web component
@@ -112,8 +112,8 @@ const ModelShowcase: React.FC = () => {
     >
       <model-viewer
         ref={viewerRef}
-        src={tankAssemblyModel}
-        alt="3D model of the Hi-Tech transformer tank assembly"
+        src={padMountedTankModel}
+        alt="3D model of the Hi-Tech corrugated pad mounted transformer tank"
         camera-controls
         auto-rotate
         auto-rotate-delay={0}
@@ -181,10 +181,10 @@ export default function TestPage() {
                 3D Product View
               </span>
               <h1 className="text-3xl sm:text-4xl font-bold text-[#083260] leading-tight mb-5">
-                Transformer Tank Assembly
+                CRG Pad Mounted Tank
               </h1>
               <p className="text-base text-black/70 leading-relaxed mb-6">
-                Explore the tank assembly in full 3D. The model rotates automatically. Drag to turn it,
+                Explore the corrugated pad mounted tank in full 3D. The model rotates automatically. Drag to turn it,
                 scroll or pinch to zoom, and use the buttons to pause, reset or view it fullscreen.
               </p>
               <ul className="space-y-2 text-sm text-black/70">
@@ -211,7 +211,7 @@ export default function TestPage() {
                 Flatwall Tank Renders
               </h2>
               <p className="text-base text-black/70 leading-relaxed">
-                Compare the three rendered views below with the 3D model above.
+                Compare the rendered views below with the 3D model above.
               </p>
             </div>
 
