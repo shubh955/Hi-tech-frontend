@@ -31,6 +31,7 @@ declare module 'react' {
         'shadow-intensity'?: string;
         'environment-image'?: string;
         exposure?: string;
+        'tone-mapping'?: string;
         'touch-action'?: string;
         'interaction-prompt'?: string;
         'camera-orbit'?: string;
@@ -46,6 +47,11 @@ type ModelViewerElement = HTMLElement & {
   resetTurntableRotation: (theta?: number) => void;
   jumpCameraToGoal: () => void;
 };
+
+// Always render at full resolution. By default model-viewer drops to as low as
+// half resolution when it thinks the device is slow, which blurs fine CAD detail.
+const ModelViewerClass = customElements.get('model-viewer') as unknown as { minimumRenderScale: number } | undefined;
+if (ModelViewerClass) ModelViewerClass.minimumRenderScale = 1;
 
 const ModelShowcase: React.FC = () => {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -120,8 +126,9 @@ const ModelShowcase: React.FC = () => {
         rotation-per-second="20deg"
         camera-orbit="45deg 75deg auto"
         shadow-intensity="1"
-        environment-image="neutral"
-        exposure="1"
+        environment-image="legacy"
+        tone-mapping="neutral"
+        exposure="0.7"
         touch-action="pan-y"
         interaction-prompt="none"
         ar
