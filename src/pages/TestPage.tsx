@@ -4,7 +4,7 @@ import { Maximize2, Minimize2, Pause, Play, RotateCcw, Hand } from 'lucide-react
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { EnquiryModal } from '../components/EnquiryModal';
-import padMountedTankModel from '../assets/3d-images/2. CRG Pad Mounted Tank.glb?url';
+import fwTankModel from '../assets/3d-images/1. FW Tank.glb?url';
 import flatWallTank from '../assets/images/1. Flat Wall Tank.webp';
 import padMountedTank from '../assets/images/2. Pad Mounted Tank.webp';
 import corrugatedTank from '../assets/images/3. Corrugated Tank.webp';
@@ -35,6 +35,10 @@ declare module 'react' {
         'touch-action'?: string;
         'interaction-prompt'?: string;
         'camera-orbit'?: string;
+        'camera-target'?: string;
+        'field-of-view'?: string;
+        'min-camera-orbit'?: string;
+        'max-camera-orbit'?: string;
       };
     }
   }
@@ -52,6 +56,14 @@ type ModelViewerElement = HTMLElement & {
 // half resolution when it thinks the device is slow, which blurs fine CAD detail.
 const ModelViewerClass = customElements.get('model-viewer') as unknown as { minimumRenderScale: number } | undefined;
 if (ModelViewerClass) ModelViewerClass.minimumRenderScale = 1;
+
+// Camera framing for "1. FW Tank.glb". The tank sits about 27 m from the file's origin,
+// and its instanced bolts make model-viewer measure the model as ~30 m wide instead of ~6 m,
+// so automatic framing shows it tiny and off-centre. These values aim the camera at the
+// tank itself (centre x 27.4 m, y 2.5 m, z 0). Remove them if the file is re-exported centred.
+const CAMERA_TARGET = '27.4m 2.4m 0m';
+const CAMERA_ORBIT = '45deg 70deg 16m';
+const CAMERA_FOV = '30deg';
 
 const ModelShowcase: React.FC = () => {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -92,8 +104,8 @@ const ModelShowcase: React.FC = () => {
   const resetView = () => {
     const viewer = viewerRef.current;
     if (!viewer) return;
-    viewer.cameraOrbit = '45deg 75deg auto';
-    viewer.fieldOfView = 'auto';
+    viewer.cameraOrbit = CAMERA_ORBIT;
+    viewer.fieldOfView = CAMERA_FOV;
     viewer.resetTurntableRotation(0);
     viewer.jumpCameraToGoal();
   };
@@ -118,13 +130,17 @@ const ModelShowcase: React.FC = () => {
     >
       <model-viewer
         ref={viewerRef}
-        src={padMountedTankModel}
-        alt="3D model of the Hi-Tech corrugated pad mounted transformer tank"
+        src={fwTankModel}
+        alt="3D model of the Hi-Tech flat wall transformer tank"
         camera-controls
         auto-rotate
         auto-rotate-delay={0}
         rotation-per-second="20deg"
-        camera-orbit="45deg 75deg auto"
+        camera-target={CAMERA_TARGET}
+        camera-orbit={CAMERA_ORBIT}
+        field-of-view={CAMERA_FOV}
+        min-camera-orbit="auto auto 5m"
+        max-camera-orbit="auto auto 25m"
         shadow-intensity="1"
         environment-image="legacy"
         tone-mapping="neutral"
@@ -191,7 +207,7 @@ export default function TestPage() {
                 Flat Wall Tank
               </h1>
               <p className="text-base text-black/70 leading-relaxed mb-6">
-                Explore the corrugated pad mounted tank in full 3D. The model rotates automatically. Drag to turn it,
+                Explore the flat wall tank in full 3D. The model rotates automatically. Drag to turn it,
                 scroll or pinch to zoom, and use the buttons to pause, reset or view it fullscreen.
               </p>
               <ul className="space-y-2 text-sm text-black/70">
