@@ -4,15 +4,22 @@ import { Maximize2, Minimize2, Pause, Play, RotateCcw, Hand } from 'lucide-react
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { EnquiryModal } from '../components/EnquiryModal';
-import fwTankModel from '../assets/3d-images/1. FW Tank.glb?url';
+import flatWallTankModel from '../assets/3d-images/01 Flat Wall Tank.glb?url';
+import frRadiatorModel from '../assets/3d-images/04 FR Type Radiator.glb?url';
 import flatWallTank from '../assets/images/1. Flat Wall Tank.webp';
 import padMountedTank from '../assets/images/2. Pad Mounted Tank.webp';
 import corrugatedTank from '../assets/images/3. Corrugated Tank.webp';
+import typeRadiat1 from '../assets/images/05_FR_Type_Radiator.webp';
+import typeRadiat2 from '../assets/images/04_FG_Type_Radiator.webp';
+import typeRadiat3 from '../assets/images/06_Fin Cut_Type_Radiator.webp';
 
 const FLATWALL_OPTIONS = [
   { src: flatWallTank, label: 'Flat Wall Tank', file: '1. Flat Wall Tank' },
   { src: padMountedTank, label: 'Pad Mounted Tank', file: '2. Pad Mounted Tank' },
   { src: corrugatedTank, label: 'Corrugated Tank', file: '3. Corrugated Tank' },
+  { src: typeRadiat1, label: 'Radiators first View', file: '05_FR_Type_Radiator' },
+  { src: typeRadiat2, label: 'Radiators second View', file: '04_FG_Type_Radiator' },
+  { src: typeRadiat3, label: 'Radiators third View', file: '06_Fin Cut_Type_Radiator' },
 ];
 
 // Let TypeScript/JSX accept the <model-viewer> web component
@@ -57,15 +64,28 @@ type ModelViewerElement = HTMLElement & {
 const ModelViewerClass = customElements.get('model-viewer') as unknown as { minimumRenderScale: number } | undefined;
 if (ModelViewerClass) ModelViewerClass.minimumRenderScale = 1;
 
-// Camera framing for "1. FW Tank.glb". The tank sits about 27 m from the file's origin,
-// and its instanced bolts make model-viewer measure the model as ~30 m wide instead of ~6 m,
-// so automatic framing shows it tiny and off-centre. These values aim the camera at the
-// tank itself (centre x 27.4 m, y 2.5 m, z 0). Remove them if the file is re-exported centred.
-const CAMERA_TARGET = '27.4m 2.4m 0m';
-const CAMERA_ORBIT = '45deg 70deg 16m';
-const CAMERA_FOV = '30deg';
+// Camera framing per model. These files sit far from their origin, and their instanced
+// bolts make model-viewer measure them much larger than they are, so automatic framing
+// shows them tiny and off-centre. Each config aims the camera at the model itself
+// (target = centre of its real bounding box). Not needed for files exported centred.
+type CameraConfig = { target: string; orbit: string; fov: string; minRadius: string; maxRadius: string };
 
-const ModelShowcase: React.FC = () => {
+const MODELS = {
+  flatWallTank: {
+    src: flatWallTankModel,
+    alt: '3D model of the Hi-Tech flat wall transformer tank',
+    camera: { target: '27.4m 2.4m 0m', orbit: '45deg 70deg 16m', fov: '30deg', minRadius: '5m', maxRadius: '25m' },
+  },
+  frRadiator: {
+    src: frRadiatorModel,
+    alt: '3D model of the Hi-Tech FR type radiator',
+    camera: { target: '16.32m 1.36m 0m', orbit: '45deg 75deg 6.5m', fov: '30deg', minRadius: '1.5m', maxRadius: '12m' },
+  },
+} satisfies Record<string, { src: string; alt: string; camera: CameraConfig }>;
+
+type ModelShowcaseProps = { src: string; alt: string; camera: CameraConfig };
+
+const ModelShowcase: React.FC<ModelShowcaseProps> = ({ src, alt, camera }) => {
   const frameRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<ModelViewerElement>(null);
   const [isRotating, setIsRotating] = useState(true);
@@ -104,8 +124,8 @@ const ModelShowcase: React.FC = () => {
   const resetView = () => {
     const viewer = viewerRef.current;
     if (!viewer) return;
-    viewer.cameraOrbit = CAMERA_ORBIT;
-    viewer.fieldOfView = CAMERA_FOV;
+    viewer.cameraOrbit = camera.orbit;
+    viewer.fieldOfView = camera.fov;
     viewer.resetTurntableRotation(0);
     viewer.jumpCameraToGoal();
   };
@@ -130,17 +150,17 @@ const ModelShowcase: React.FC = () => {
     >
       <model-viewer
         ref={viewerRef}
-        src={fwTankModel}
-        alt="3D model of the Hi-Tech flat wall transformer tank"
+        src={src}
+        alt={alt}
         camera-controls
         auto-rotate
         auto-rotate-delay={0}
         rotation-per-second="20deg"
-        camera-target={CAMERA_TARGET}
-        camera-orbit={CAMERA_ORBIT}
-        field-of-view={CAMERA_FOV}
-        min-camera-orbit="auto auto 5m"
-        max-camera-orbit="auto auto 25m"
+        camera-target={camera.target}
+        camera-orbit={camera.orbit}
+        field-of-view={camera.fov}
+        min-camera-orbit={`auto auto ${camera.minRadius}`}
+        max-camera-orbit={`auto auto ${camera.maxRadius}`}
         shadow-intensity="1"
         environment-image="legacy"
         tone-mapping="neutral"
@@ -189,6 +209,40 @@ const ModelShowcase: React.FC = () => {
   );
 };
 
+type ModelSectionProps = {
+  title: string;
+  description: string;
+  model: ModelShowcaseProps;
+  headingLevel: 'h1' | 'h2';
+  className?: string;
+};
+
+const ModelSection: React.FC<ModelSectionProps> = ({ title, description, model, headingLevel: Heading, className }) => (
+  <section className={className}>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div className="lg:col-span-4">
+        <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-[#159640] mb-4">
+          3D Product View
+        </span>
+        <Heading className="text-3xl sm:text-4xl font-bold text-[#083260] leading-tight mb-5">{title}</Heading>
+        <p className="text-base text-black/70 leading-relaxed mb-6">
+          {description} The model rotates automatically. Drag to turn it, scroll or pinch to zoom, and use the
+          buttons to pause, reset or view it fullscreen.
+        </p>
+        <ul className="space-y-2 text-sm text-black/70">
+          <li className="flex gap-2"><span className="text-[#159640]">●</span> Interactive 360° rotation</li>
+          <li className="flex gap-2"><span className="text-[#159640]">●</span> Zoom in on details</li>
+          <li className="flex gap-2"><span className="text-[#159640]">●</span> View in your space with AR on supported phones</li>
+        </ul>
+      </div>
+
+      <div className="lg:col-span-8">
+        <ModelShowcase {...model} />
+      </div>
+    </div>
+  </section>
+);
+
 export default function TestPage() {
   const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
 
@@ -197,31 +251,21 @@ export default function TestPage() {
       <Header onOpenEnquiry={() => setIsEnquiryModalOpen(true)} />
 
       <main className="flex-1 w-full">
-        <section className="py-16 lg:py-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-4">
-              <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-[#159640] mb-4">
-                3D Product View
-              </span>
-              <h1 className="text-3xl sm:text-4xl font-bold text-[#083260] leading-tight mb-5">
-                Flat Wall Tank
-              </h1>
-              <p className="text-base text-black/70 leading-relaxed mb-6">
-                Explore the flat wall tank in full 3D. The model rotates automatically. Drag to turn it,
-                scroll or pinch to zoom, and use the buttons to pause, reset or view it fullscreen.
-              </p>
-              <ul className="space-y-2 text-sm text-black/70">
-                <li className="flex gap-2"><span className="text-[#159640]">●</span> Interactive 360° rotation</li>
-                <li className="flex gap-2"><span className="text-[#159640]">●</span> Zoom in on details</li>
-                <li className="flex gap-2"><span className="text-[#159640]">●</span> View in your space with AR on supported phones</li>
-              </ul>
-            </div>
+        <ModelSection
+          title="Flat Wall Tank"
+          description="Explore the flat wall tank in full 3D."
+          model={MODELS.flatWallTank}
+          headingLevel="h1"
+          className="pt-16 lg:pt-24 pb-12 lg:pb-16"
+        />
 
-            <div className="lg:col-span-8">
-              <ModelShowcase />
-            </div>
-          </div>
-        </section>
+        <ModelSection
+          title="FR Type Radiator"
+          description="Explore the FR type radiator in full 3D."
+          model={MODELS.frRadiator}
+          headingLevel="h2"
+          className="pb-16 lg:pb-24"
+        />
 
         {/* Rendered image options for client review */}
         <section className="pb-16 lg:pb-24">
