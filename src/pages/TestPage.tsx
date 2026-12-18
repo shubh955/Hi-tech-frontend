@@ -275,7 +275,7 @@ export default function TestPage() {
                 Rendered Images
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#083260] leading-tight mb-3">
-                Flatwall Tank Renders
+                Tank & Radiator Renders
               </h2>
               <p className="text-base text-black/70 leading-relaxed">
                 Compare the rendered views below with the 3D model above.
